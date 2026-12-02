@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>md-sheet — 健診結果 PDF → Excel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+</head>
+<body>
+<div class="aurora"></div>
+
+<main class="shell">
+  <header class="masthead">
+    <div class="brand">
+      <span class="mark">md</span>
+      <div>
+        <h1>md-sheet</h1>
+        <p class="tagline">健診結果報告書 PDF をまとめて Excel に</p>
+      </div>
+    </div>
+    <div class="privacy"><span class="dot"></span>すべてローカル処理・外部送信なし</div>
+  </header>
+
+  <section class="card picker">
+    <label class="field-label" for="folder">PDF フォルダ</label>
+    <div class="picker-row">
+      <input id="folder" type="text" placeholder="C:\健診\結果  など（配下の PDF を再帰的に検索）" spellcheck="false" autocomplete="off">
+      <button id="pick" class="btn ghost" title="フォルダ選択ダイアログ">参照…</button>
+      <button id="scan" class="btn primary">読み込む</button>
+    </div>
+    <p class="hint">パス直書きでも、参照… でもOKです。</p>
+  </section>
+
+  <section id="status" class="status hidden"></section>
+
+  <section id="results" class="results hidden">
+    <div class="stats">
+      <div class="stat"><span class="stat-num" id="stat-rows">0</span><span class="stat-cap">人</span></div>
+      <div class="stat"><span class="stat-num" id="stat-files">0</span><span class="stat-cap">PDF</span></div>
+      <div class="stat"><span class="stat-num" id="stat-pages">0</span><span class="stat-cap">ページ</span></div>
+      <div class="stat"><span class="stat-num" id="stat-warn">0</span><span class="stat-cap">警告</span></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search"><input id="filter" type="search" placeholder="絞り込み（名前・医師・判定など）"></div>
+      <button id="export" class="btn solid">Excel に書き出す</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="grid">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <details id="warnbox" class="warnbox hidden">
+      <summary>解析警告 <span id="warn-count"></span></summary>
+      <ul id="warn-list"></ul>
+    </details>
+
+    <div id="exported" class="exported hidden"></div>
+  </section>
+
+  <footer class="foot">md-sheet · PyMuPDF + openpyxl · 127.0.0.1 のみで稼働</footer>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
